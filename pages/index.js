@@ -8,6 +8,7 @@ export default function Home() {
   const [mode, setMode] = useState("rentan");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [company, setCompany] = useState("PT Karya Bundo");
@@ -102,11 +103,35 @@ export default function Home() {
               />
 
               <label>ID Karyawan / Password</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+              <div style={{ position: "relative", width: "100%" }}>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  style={{ paddingRight: "56px" }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  style={{
+                    position: "absolute",
+                    right: "12px",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    background: "none",
+                    border: "none",
+                    color: "#173256",
+                    fontWeight: "600",
+                    fontSize: "12px",
+                    cursor: "pointer",
+                    padding: "4px",
+                    width: "auto",
+                    margin: 0,
+                  }}
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
 
               <button type="submit" disabled={loading}>
                 {loading ? "Memproses..." : "Login"}
