@@ -21,8 +21,15 @@ export default function Home() {
 
   useEffect(() => {
     if (!router.isReady) return;
-    setMode(router.query.mode === "aman" ? "aman" : "rentan");
+    if (router.query.mode === "aman" || router.query.mode === "rentan") {
+      setMode(router.query.mode);
+    }
   }, [router.isReady, router.query.mode]);
+
+  function handleSwitchMode(targetMode) {
+    setMode(targetMode);
+    setResult(null);
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -86,7 +93,66 @@ export default function Home() {
           </div>
 
           <div className="login-panel-form">
-            <h2 className="form-title">Login</h2>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "12px",
+                gap: "8px",
+              }}
+            >
+              <h2 className="form-title" style={{ margin: 0 }}>
+                Login
+              </h2>
+
+              <div
+                style={{
+                  display: "flex",
+                  background: "#f1f5f9",
+                  padding: "3px",
+                  borderRadius: "6px",
+                  border: "1px solid #cbd5e1",
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => handleSwitchMode("rentan")}
+                  style={{
+                    padding: "5px 10px",
+                    fontSize: "12px",
+                    fontWeight: "600",
+                    borderRadius: "4px",
+                    border: "none",
+                    cursor: "pointer",
+                    margin: 0,
+                    width: "auto",
+                    background: !isSafe ? "#dc2626" : "transparent",
+                    color: !isSafe ? "#ffffff" : "#475569",
+                  }}
+                >
+                  Mode Rentan
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSwitchMode("aman")}
+                  style={{
+                    padding: "5px 10px",
+                    fontSize: "12px",
+                    fontWeight: "600",
+                    borderRadius: "4px",
+                    border: "none",
+                    cursor: "pointer",
+                    margin: 0,
+                    width: "auto",
+                    background: isSafe ? "#16a34a" : "transparent",
+                    color: isSafe ? "#ffffff" : "#475569",
+                  }}
+                >
+                  Mode Aman
+                </button>
+              </div>
+            </div>
 
             <form onSubmit={handleSubmit}>
               <label>Nama Karyawan</label>
@@ -107,7 +173,11 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
+                  aria-label={
+                    showPassword
+                      ? "Sembunyikan password"
+                      : "Tampilkan password"
+                  }
                   style={{
                     position: "absolute",
                     right: "10px",
@@ -115,7 +185,7 @@ export default function Home() {
                     transform: "translateY(-50%)",
                     background: "none",
                     border: "none",
-                    color: "#475569",
+                    color: "#173256",
                     cursor: "pointer",
                     padding: "4px",
                     width: "auto",
@@ -126,7 +196,6 @@ export default function Home() {
                   }}
                 >
                   {showPassword ? (
-                    /* Ikon mata dicoret (Hide) */
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="18"
@@ -143,7 +212,6 @@ export default function Home() {
                       <line x1="1" y1="1" x2="23" y2="23" />
                     </svg>
                   ) : (
-                    /* Ikon mata terbuka (Show) */
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="18"
