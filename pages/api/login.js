@@ -1,4 +1,9 @@
-import { createDemoDb, vulnerableLogin, secureLogin } from "../../lib/db";
+import {
+  createDemoDb,
+  vulnerableLogin,
+  secureLogin,
+  usernameExists,
+} from "../../lib/db";
 import { getCredentials } from "../../lib/settings";
 
 export default async function handler(req, res) {
@@ -19,9 +24,16 @@ export default async function handler(req, res) {
     result = vulnerableLogin(db, username, password);
   }
 
-  db.close();
-
   const success = result.rows && result.rows.length > 0;
+
+  // Reason is only used to pick a popup message on failure; it's a
+  // separate, safe lookup and plays no part in the SQLi demonstration.
+  let reason = null;
+  if (!success) {
+    reason = usernameExists(db, username) ? "wrong_password" : "not_found";
+  }
+
+  db.close();
 
   res.status(200).json({
     mode: mode === "aman" ? "aman" : "rentan",
@@ -29,6 +41,7 @@ export default async function handler(req, res) {
     params: result.params || null,
     success,
     user: success ? result.rows[0].username : null,
+    reason,
     error: result.error,
   });
 }

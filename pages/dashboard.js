@@ -1,6 +1,16 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Navbar from "../components/Navbar";
+
+const MENU_ITEMS = [
+  { icon: "⌂", label: "Dashboard", active: true },
+  { icon: "👥", label: "Data Karyawan" },
+  { icon: "💰", label: "Slip Gaji" },
+  { icon: "📅", label: "Pengajuan Cuti" },
+  { icon: "📄", label: "Dokumen Internal" },
+  { icon: "⚙", label: "Pengaturan" },
+];
 
 export default function Dashboard() {
   const router = useRouter();
@@ -12,45 +22,76 @@ export default function Dashboard() {
       .then((data) => setCompany(data.company || "PT Karya Bundo"));
   }, []);
 
-  // Not ready yet (first render before query params are parsed)
   if (!router.isReady) return null;
 
-  const { user = "Pengguna", mode = "rentan" } = router.query;
-  const isSafe = mode === "aman";
+  const { user = "Pengguna" } = router.query;
 
   return (
-    <div className="page">
-      {isSafe ? (
-        <span className="badge badge-safe">VERSI AMAN - DEMO TUGAS 3</span>
-      ) : (
-        <span className="badge badge-danger">VERSI RENTAN - DEMO TUGAS 3</span>
-      )}
+    <>
+      <Navbar company={company} />
+      <div className="dash-shell">
+        <aside className="sidebar">
+          <div className="sidebar-user">
+            <div className="sidebar-avatar">
+              {String(user).charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <div className="sidebar-user-name">{user}</div>
+              <div className="sidebar-user-role">Karyawan</div>
+            </div>
+          </div>
+          <nav className="sidebar-menu">
+            {MENU_ITEMS.map((item) => (
+              <div
+                key={item.label}
+                className={`sidebar-item ${item.active ? "active" : ""}`}
+              >
+                <span className="sidebar-icon">{item.icon}</span>
+                {item.label}
+              </div>
+            ))}
+          </nav>
+          <Link href="/" className="sidebar-logout">
+            &larr; Logout
+          </Link>
+        </aside>
 
-      <h1 className="company-name">{company}</h1>
-      <p className="subtitle">Dashboard Internal Karyawan</p>
+        <main className="dash-main">
+          <h1 className="dash-title">Selamat datang, {user}</h1>
+          <p className="subtitle-plain">
+            Ringkasan aktivitas Anda hari ini di {company}.
+          </p>
 
-      <div className="dashboard-card">
-        <p>
-          Selamat datang, <strong>{user}</strong>.
-        </p>
-        <p>Anda berhasil masuk ke sistem internal perusahaan.</p>
+          <div className="stat-grid">
+            <div className="stat-card">
+              <div className="stat-label">Sisa Cuti</div>
+              <div className="stat-value">12 Hari</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-label">Slip Gaji Terbaru</div>
+              <div className="stat-value">Nov 2026</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-label">Status Kepegawaian</div>
+              <div className="stat-value">Aktif</div>
+            </div>
+          </div>
 
-        <ul className="dashboard-list">
-          <li>Data Karyawan</li>
-          <li>Slip Gaji</li>
-          <li>Pengajuan Cuti</li>
-          <li>Dokumen Internal</li>
-        </ul>
+          <div className="dashboard-card">
+            <h3>Pengumuman Terbaru</h3>
+            <ul className="dashboard-list">
+              <li>Jadwal libur akhir tahun sudah terbit, cek menu Dokumen Internal.</li>
+              <li>Pengajuan cuti bulan Desember ditutup tanggal 20.</li>
+              <li>Slip gaji bulan ini sudah bisa diunduh.</li>
+            </ul>
+          </div>
+        </main>
       </div>
 
-      <div className="tabs">
-        <Link href="/">&larr; Logout / Kembali ke Login</Link>
-      </div>
-
-      <p className="note">
+      <p className="note dash-note">
         Halaman ini hanya simulasi untuk demo Tugas 3 (SQL Injection). Tidak
         ada data perusahaan sungguhan di sini.
       </p>
-    </div>
+    </>
   );
 }

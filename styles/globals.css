@@ -192,3 +192,275 @@ button:hover {
   margin-bottom: 8px;
   color: #374151;
 }
+
+/* Navbar */
+.navbar {
+  background: #1e3a5f;
+  border-bottom: 3px solid #c9a24b;
+}
+
+.navbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #c9a24b;
+  color: #1e3a5f;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.navbar-company {
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 24px;
+}
+
+.navbar-links span {
+  color: #d7e0ec;
+  font-size: 14px;
+  cursor: default;
+}
+
+/* Login hero / split panel */
+.hero {
+  min-height: calc(100vh - 64px);
+  background: #eef1f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.login-shell {
+  max-width: 920px;
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(30, 58, 95, 0.12);
+  display: flex;
+  overflow: hidden;
+}
+
+.login-panel-brand {
+  flex: 1;
+  background: linear-gradient(160deg, #1e3a5f, #15283f);
+  color: #fff;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-panel-brand h2 {
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+
+.login-panel-brand p {
+  color: #cdd8e6;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.brand-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.brand-points li {
+  padding-left: 18px;
+  position: relative;
+  color: #e7ecf3;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+
+.brand-points li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: #c9a24b;
+  font-weight: 700;
+}
+
+.login-panel-form {
+  flex: 1.1;
+  padding: 40px 36px;
+}
+
+/* Dashboard layout */
+.dash-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  align-items: flex-start;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 20px 16px;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #eef0f2;
+}
+
+.sidebar-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.sidebar-user-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.sidebar-user-role {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.sidebar-item.active {
+  background: #eef2f8;
+  color: #1e3a5f;
+  font-weight: 700;
+}
+
+.sidebar-icon {
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-logout {
+  display: block;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eef0f2;
+  color: #c0392b;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.dash-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.dash-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.subtitle-plain {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0 0 20px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.stat-label {
+  font-size: 12.5px;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+.dash-note {
+  text-align: center;
+  padding-bottom: 24px;
+}
+
+@media (max-width: 720px) {
+  .login-shell {
+    flex-direction: column;
+  }
+  .dash-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .navbar-links {
+    display: none;
+  }
+}
