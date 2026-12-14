@@ -35,6 +35,22 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode, username, password }),
       });
+
+      // Server bisa saja crash (mis. file wasm tidak ketemu di server) dan
+      // mengirim halaman error HTML, bukan JSON. Cek status + tangkap
+      // kegagalan parse supaya tetap ada pemberitahuan, bukan diam saja.
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        window.alert(
+          `Server error (${res.status}). Login tidak bisa diproses.\n${text.slice(
+            0,
+            300
+          )}`
+        );
+        setResult({ sql: null, error: `HTTP ${res.status}` });
+        return;
+      }
+
       const data = await res.json();
       setResult(data);
 
@@ -46,6 +62,9 @@ export default function Home() {
       } else {
         window.alert("Username tidak ditemukan.");
       }
+    } catch (err) {
+      window.alert(`Terjadi kesalahan: ${err.message}`);
+      setResult({ sql: null, error: err.message });
     } finally {
       setLoading(false);
     }
