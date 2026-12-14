@@ -19,8 +19,6 @@ export default function Home() {
       .then((data) => setCompany(data.company || "PT Karya Bundo"));
   }, []);
 
-  // Mode is picked via a URL query (?mode=aman), not a visible toggle,
-  // so the page reads like a normal company login screen.
   useEffect(() => {
     if (!router.isReady) return;
     setMode(router.query.mode === "aman" ? "aman" : "rentan");
@@ -37,9 +35,6 @@ export default function Home() {
         body: JSON.stringify({ mode, username, password }),
       });
 
-      // Server bisa saja crash (mis. file wasm tidak ketemu di server) dan
-      // mengirim halaman error HTML, bukan JSON. Cek status + tangkap
-      // kegagalan parse supaya tetap ada pemberitahuan, bukan diam saja.
       if (!res.ok) {
         const text = await res.text().catch(() => "");
         window.alert(
@@ -55,7 +50,6 @@ export default function Home() {
       const data = await res.json();
       setResult(data);
 
-      // Native browser popup, like a real site's login feedback.
       if (data.success) {
         window.alert(`Login berhasil. Selamat datang, ${data.user}!`);
       } else if (data.reason === "wrong_password") {
@@ -108,28 +102,63 @@ export default function Home() {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  style={{ paddingRight: "56px" }}
+                  style={{ paddingRight: "42px" }}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
                   style={{
                     position: "absolute",
-                    right: "12px",
+                    right: "10px",
                     top: "50%",
                     transform: "translateY(-50%)",
                     background: "none",
                     border: "none",
-                    color: "#173256",
-                    fontWeight: "600",
-                    fontSize: "12px",
+                    color: "#475569",
                     cursor: "pointer",
                     padding: "4px",
                     width: "auto",
                     margin: 0,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
-                  {showPassword ? "Hide" : "Show"}
+                  {showPassword ? (
+                    /* Ikon mata dicoret (Hide) */
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  ) : (
+                    /* Ikon mata terbuka (Show) */
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
                 </button>
               </div>
 
